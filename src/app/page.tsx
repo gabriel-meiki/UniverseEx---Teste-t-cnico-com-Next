@@ -9,12 +9,12 @@ export default function Home() {
 
 
   return (
-    <>
+    <div className="flex flex-col min-h-screen">
       <Header />
-      <main>
-          <Capturas />
+      <main className="flex-grow bg-gradient-to-r from-gray-950 via-blue-950 to-gray-950 py-5">
+        <Capturas />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

@@ -31,6 +31,13 @@ export function Capturas() {
   const [date, setDate] = useState("");
   const [data, setData] = useState<Response>({ photos: [] });
 
+  // Função para formatar a data de yyyy-MM-dd para dd-MM-yyyy
+  const formatDisplayDate = (date: string) => {
+    if (!date) return "";
+    const [year, month, day] = date.split("-");
+    return `${day}-${month}-${year}`;
+  };
+
   // Função para formatar a data de yyyy-MM-dd para yyyy-M-d (removendo zeros à esquerda)
   const formatDateForApi = (date: string) => {
     if (!date) return "";
@@ -88,7 +95,7 @@ export function Capturas() {
   const receberFiltrar = ({ cameraValue, date }: { cameraValue: string; date: string }) => {
     setCamera(cameraValue);
     setDate(date);
-    setPage(1); // Reseta para a primeira página ao mudar câmera ou data
+    setPage(1);
   };
 
   return (
@@ -99,13 +106,13 @@ export function Capturas() {
           <div className="flex justify-center gap-4 mt-4">
             <button
               onClick={LastPage}
-              className="p-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-lg hover:from-purple-700 hover:to-indigo-700 transition-all duration-300 shadow-md hover:shadow-purple-500/50"
+              className="p-4 bg-gradient-to-r from-blue-900 to-blue-800 text-white rounded-lg hover:from-blue-800 hover:to-blue-700 transition-all duration-300 shadow-md hover:shadow-blue-700/50"
             >
               Anterior
             </button>
             <button
               onClick={NextPage}
-              className="p-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-lg hover:from-purple-700 hover:to-indigo-700 transition-all duration-300 shadow-md hover:shadow-purple-500/50"
+              className="p-4 bg-gradient-to-r from-blue-900 to-blue-800 text-white rounded-lg hover:from-blue-800 hover:to-blue-700 transition-all duration-300 shadow-md hover:shadow-blue-700/50"
             >
               Próximo
             </button>
@@ -120,7 +127,7 @@ export function Capturas() {
             camera={photo.camera.name}
             camera_full_name={photo.camera.full_name}
             img_src={photo.img_src}
-            earth_date={photo.earth_date}
+            earth_date={formatDisplayDate(photo.earth_date)}
             rover={photo.rover.name}
           />
         ))}
