@@ -24,7 +24,7 @@ export function Captura({camera, camera_full_name, img_src, earth_date, rover }:
             />
         </div>
         <div className="space-y-3">
-            <h2 className="text-lg font-semibold text-yellow-300">
+            <h2 className="text-lg font-semibold text-orange-300">
             Data: {earth_date}
             </h2>
             <h2 className="text-lg font-semibold text-white">

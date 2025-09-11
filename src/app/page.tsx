@@ -1,3 +1,4 @@
+import { Apresentacao } from "@/components/Apresentacao";
 import { Captura } from "@/components/Captura";
 import { Capturas } from "@/components/Capturas";
 import { Footer } from "@/components/Footer";
@@ -38,12 +39,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       <Header />
       <main className="flex-grow bg-gradient-to-r from-gray-950 via-blue-950 to-gray-950 py-8">
-        <h1 className="text-6xl font-bold mb-6 text-white-500 text-center">Bem-vindo à UniverseEx</h1>
-          <p className="mb-4 max-w-3xl mx-auto text-center text-2xl">
-            Explore as melhores capturas de Marte diretamente da NASA. Navegue pela superfície marciana e sinta-se como um astronauta!
-          </p>
-
-          <p className="text-center mb-8 text-red-500"><strong>Observação: os rovers Opportunity e Spirit estão ausentes devido a falta de imagens.</strong></p>
+          <Apresentacao />
           <Capturas />
       </main>
       <Footer />
