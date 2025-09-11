@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { Captura } from "../Captura";
 import { Search } from '../Search';
 
@@ -25,11 +25,34 @@ interface Response {
   photos: CapturaProps[];
 }
 
+// Resource pattern for Suspense
+function createResource(promise: Promise<any>) {
+  let status = 'pending';
+  let result: any;
+  let suspender = promise.then(
+    (r) => {
+      status = 'success';
+      result = r;
+    },
+    (e) => {
+      status = 'error';
+      result = e;
+    }
+  );
+  return {
+    read() {
+      if (status === 'pending') throw suspender;
+      if (status === 'error') throw result;
+      return result;
+    }
+  };
+}
+
 export function Capturas() {
   const [page, setPage] = useState(1);
   const [camera, setCamera] = useState("");
   const [date, setDate] = useState("");
-  const [data, setData] = useState<Response>({ photos: [] });
+  const [resource, setResource] = useState<any>(null);
 
   // Função para formatar a data de yyyy-MM-dd para dd-MM-yyyy
   const formatDisplayDate = (date: string) => {
@@ -63,21 +86,14 @@ export function Capturas() {
     return baseUrl;
   };
 
-  // Consumindo Api
-  const fetchData = async () => {
-    try {
-      const response = await fetch(buildApiUrl());
-      const result: Response = await response.json();
-      setData(result);
-      console.log(result);
-    } catch (error) {
-      console.error("Error fetching data:", error);
-    }
+  // Consumindo API
+  const fetchData = () => {
+    return fetch(buildApiUrl()).then((response) => response.json());
   };
 
   // useEffect que reage a mudanças em page, camera e date
   useEffect(() => {
-    fetchData();
+    setResource(createResource(fetchData()));
   }, [page, camera, date]);
 
   const NextPage = () => {
@@ -96,6 +112,25 @@ export function Capturas() {
     setCamera(cameraValue);
     setDate(date);
     setPage(1);
+  };
+
+  // Component to read the resource and render photos
+  const Photos = () => {
+    const data: Response = resource.read();
+    return (
+      <div id="capturas" className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6 my-7">
+        {data.photos.map((photo: CapturaProps) => (
+          <Captura
+            key={photo.id}
+            camera={photo.camera.name}
+            camera_full_name={photo.camera.full_name}
+            img_src={photo.img_src}
+            earth_date={formatDisplayDate(photo.earth_date)}
+            rover={photo.rover.name}
+          />
+        ))}
+      </div>
+    );
   };
 
   return (
@@ -120,18 +155,9 @@ export function Capturas() {
         )}
       </div>
 
-      <div id="capturas" className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6 my-7">
-        {data.photos.map((photo: CapturaProps) => (
-          <Captura
-            key={photo.id}
-            camera={photo.camera.name}
-            camera_full_name={photo.camera.full_name}
-            img_src={photo.img_src}
-            earth_date={formatDisplayDate(photo.earth_date)}
-            rover={photo.rover.name}
-          />
-        ))}
-      </div>
+      <Suspense fallback={<div className="text-center text-white text-xl mt-8">Carregando capturas de Marte ...</div>}>
+        {resource && <Photos />}
+      </Suspense>
     </section>
   );
 }
