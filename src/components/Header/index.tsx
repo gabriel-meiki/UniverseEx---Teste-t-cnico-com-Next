@@ -15,7 +15,7 @@ export function Header() {
     <header className="bg-gradient-to-r from-gray-950 via-blue-950 to-gray-950 text-white py-4 px-4 sm:px-6 flex justify-between items-center shadow-lg sticky top-0 z-50">
       <Link href="/" className="text-2xl font-bold tracking-tight hover:text-yellow-300 transition-colors duration-300">
         <Image
-          src="/images/logo-universeExDeitado.png"
+          src="/logo-universeExDeitado.png"
           alt="logo da UniverseEx"
           width={200}
           height={80}
