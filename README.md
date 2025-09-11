@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# UniverEx
 
-## Getting Started
+## Descrição
+UniverEx é um projeto que permite explorar as melhores capturas de Marte diretamente da NASA, utilizando a API pública de fotos de Marte. Com ele, você pode navegar pela superfície marciana, visualizar imagens detalhadas e sentir-se como um astronauta! As imagens são renderizadas com informações como a data da foto (em data terrestre), o rover utilizado e a câmera correspondente. O projeto também oferece filtros para buscar capturas por rover, câmera ou data específica.
 
-First, run the development server:
+**Observação**: As imagens dos rovers Opportunity e Spirit não estão disponíveis devido à falta de dados.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Tecnologias Utilizadas
+- **Next.js**: Framework React para renderização do lado do servidor e geração de sites estáticos.
+- **Tailwind CSS**: Framework CSS para estilização rápida e responsiva.
+- **NASA Mars Photos API**: Fonte de dados para as capturas de Marte.
+
+## Funcionalidades
+- **Exploração de Imagens**: Visualize fotos de Marte com detalhes como data da captura, rover utilizado e câmera.
+- **Filtros de Busca**: Filtre as capturas por:
+  - Nome do rover.
+  - Câmera utilizada.
+  - Data terrestre da captura.
+- **Links Externos**: Acesse diretamente o [Instagram da NASA](https://www.instagram.com/nasa/) para mais conteúdo.
+- **Página Not Found**: Tratamento de erros para rotas inválidas.
+
+## Instalação
+1. Clone o repositório:
+   ```bash
+   git clone https://github.com/gabriel-meiki/UniverseEx.git
+   ```
+2. Navegue até o diretório do projeto:
+   ```bash
+   cd universe-ex
+   ```
+3. Instale as dependências:
+   ```bash
+   npm install
+   ```
+4. Configure a variável de ambiente para a API da NASA (se desejar):
+   - Crie um arquivo `.env.local` na raiz do projeto.
+   - Adicione a chave da API: `NEXT_PUBLIC_NASA_API_KEY=sua-chave-da-api`
+
+## Como Usar
+1. Inicie o servidor de desenvolvimento:
+   ```bash
+   npm run dev
+   ```
+2. Acesse a aplicação em `http://localhost:3000` no seu navegador.
+3. Explore as capturas de Marte, utilize os filtros para refinar sua busca e clique nos links para mais informações.
+
+## Estrutura do Projeto
+```
+universe-ex/
+├── src/                # Código-fonte da aplicação
+├── public/             # Arquivos estáticos (imagens, logo, etc.)
+├── pages/              # Páginas da aplicação Next.js
+├── components/         # Componentes React reutilizáveis
+├── styles/             # Estilos Tailwind e outros CSS
+├── .env.local          # Variáveis de ambiente (não versionado)
+├── README.md           # Este arquivo
+└── package.json        # Dependências e scripts do projeto
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Acesse a Aplicação
+A aplicação está hospedada em: [https://universe-ex-sable.vercel.app/](https://universe-ex-sable.vercel.app/)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Licença
+Este projeto não possui uma licença definida e é destinado apenas para uso pessoal e educacional.
