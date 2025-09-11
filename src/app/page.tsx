@@ -1,10 +1,8 @@
 import { Apresentacao } from "@/components/Apresentacao";
-import { Captura } from "@/components/Captura";
 import { Capturas } from "@/components/Capturas";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Metadata } from "next";
-import Image from "next/image";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://universe-ex-sable.vercel.app/"),
