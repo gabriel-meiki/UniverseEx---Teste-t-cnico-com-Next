@@ -21,21 +21,21 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'api.nasa.gov',
+        hostname: 'mars.nasa.gov',
         port: '',
-        pathname: '/mars-photos/api/v1/rovers/opportunity/photos/**',
+        pathname: '/mars2020-raw-images/**', // For Perseverance images
+      },
+      {
+        protocol: 'https',
+        hostname: 'mars.nasa.gov',
+        port: '',
+        pathname: '/msl-raw-images/**', // Added for Curiosity images
       },
       {
         protocol: 'https',
         hostname: 'api.nasa.gov',
         port: '',
-        pathname: '/mars-photos/api/v1/rovers/curiosity/photos/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'api.nasa.gov',
-        port: '',
-        pathname: '/mars-photos/api/v1/rovers/spirit/photos/**',
+        pathname: '/mars-photos/api/v1/rovers/**/photos/**',
       },
     ],
   },

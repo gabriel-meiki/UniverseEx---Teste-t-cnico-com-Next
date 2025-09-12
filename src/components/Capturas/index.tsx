@@ -49,9 +49,12 @@ function createResource(promise: Promise<any>) {
 }
 
 export function Capturas() {
+  const rovers = ['curiosity', 'opportunity', 'spirit', 'perseverance'];
   const [page, setPage] = useState(1);
-  const [camera, setCamera] = useState("");
-  const [date, setDate] = useState("");
+  const [rover, setRover] = useState('curiosity');
+  const [camera, setCamera] = useState('');
+  const [selectedDate, setSelectedDate] = useState('');
+  const [searchValue, setSearchValue] = useState('');
   const [resource, setResource] = useState<any>(null);
 
   // Função para formatar a data de yyyy-MM-dd para dd-MM-yyyy
@@ -71,10 +74,10 @@ export function Capturas() {
   // Função para construir a URL da API dinamicamente
   const buildApiUrl = () => {
     const apiKey = "unHw204JQh0ftUKtxAlbyUjECTihxz60hxZK9vTe";
-    let baseUrl = `https://api.nasa.gov/mars-photos/api/v1/rovers/curiosity/photos?api_key=${apiKey}`;
+    let baseUrl = `https://api.nasa.gov/mars-photos/api/v1/rovers/${rover}/photos?api_key=${apiKey}`;
 
-    if (date) {
-      baseUrl += `&earth_date=${formatDateForApi(date)}`;
+    if (selectedDate) {
+      baseUrl += `&earth_date=${formatDateForApi(selectedDate)}`;
     } else {
       baseUrl += `&sol=1000&page=${page}`;
     }
@@ -91,10 +94,10 @@ export function Capturas() {
     return fetch(buildApiUrl()).then((response) => response.json());
   };
 
-  // useEffect que reage a mudanças em page, camera e date
+  // useEffect que reage a mudanças em page, camera, selectedDate e rover
   useEffect(() => {
     setResource(createResource(fetchData()));
-  }, [page, camera, date]);
+  }, [page, camera, selectedDate, rover]);
 
   const NextPage = () => {
     setPage((prevPage) => prevPage + 1);
@@ -108,27 +111,39 @@ export function Capturas() {
     }
   };
 
-  const receberFiltrar = ({ cameraValue, date }: { cameraValue: string; date: string }) => {
-    setCamera(cameraValue);
-    setDate(date);
+  const applySearch = () => {
+    const lower = searchValue.toLowerCase();
+    if (rovers.includes(lower)) {
+      setRover(lower);
+      setCamera('');
+    } else if (searchValue) {
+      setCamera(searchValue.toUpperCase());
+    }
+    setSearchValue('');
     setPage(1);
   };
 
-  // Component to read the resource and render photos
+  // Component to read the resource and render photos or no-image message
   const Photos = () => {
     const data: Response = resource.read();
     return (
-      <div id="capturas" className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6 my-7">
-        {data.photos.map((photo: CapturaProps) => (
-          <Captura
-            key={photo.id}
-            camera={photo.camera.name}
-            camera_full_name={photo.camera.full_name}
-            img_src={photo.img_src}
-            earth_date={formatDisplayDate(photo.earth_date)}
-            rover={photo.rover.name}
-          />
-        ))}
+      <div id="capturas" className="my-7">
+        {data.photos.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
+            {data.photos.map((photo: CapturaProps) => (
+              <Captura
+                key={photo.id}
+                camera={photo.camera.name}
+                camera_full_name={photo.camera.full_name}
+                img_src={photo.img_src}
+                earth_date={formatDisplayDate(photo.earth_date)}
+                rover={photo.rover.name}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="text-center text-white text-xl">Nenhuma captura encontrada.</div>
+        )}
       </div>
     );
   };
@@ -136,8 +151,18 @@ export function Capturas() {
   return (
     <section id="section-capturas">
       <div>
-        <Search onSearch={receberFiltrar} />
-        {!date && (
+        
+        <Search
+          searchValue={searchValue}
+          setSearchValue={setSearchValue}
+          camera={camera}
+          setCamera={setCamera}
+          selectedDate={selectedDate}
+          setSelectedDate={setSelectedDate}
+          onApplySearch={applySearch}
+          currentRover={rover}
+        />
+        {!selectedDate && (
           <div className="flex justify-center gap-4 mt-4">
             <button
               onClick={LastPage}

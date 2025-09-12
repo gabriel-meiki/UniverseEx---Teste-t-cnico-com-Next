@@ -6,7 +6,7 @@ export function Apresentacao(){
             Explore as melhores capturas de Marte diretamente da NASA. Navegue pela superfície marciana e sinta-se como um astronauta!
           </p>
 
-          <p className="text-center mb-8 text-yellow-500"><strong>Observação: os rovers Opportunity e Spirit estão ausentes devido a falta de imagens.</strong></p>
+          <p className="text-center mb-8 text-green-500"><strong>Os rovers que temos são Curiosity, Spirit, Opportunity e Perseverance</strong></p>
         </>
     )
 }

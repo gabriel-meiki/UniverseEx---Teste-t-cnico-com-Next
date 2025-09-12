@@ -43,7 +43,7 @@ export function Header() {
         aria-label="Toggle menu"
       >
         <Image
-          src={isMenuOpen ? "/images/close.png" : "/images/hamburger.png"}
+          src={isMenuOpen ? "/close.svg" : "/hamburger.svg"}
           alt={isMenuOpen ? "Close menu" : "Open menu"}
           width={24}
           height={24}

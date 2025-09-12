@@ -6,7 +6,7 @@ export default function NotFound(){
     return (
         <>
             <Header />
-            <div className="container mx-auto px-6 py-8 text-center text-white bg-gray-900 min-h-screen flex flex-col justify-center items-center">
+            <div className="container mx-auto px-6 py-8 text-center text-white bg-darkblue-200 min-h-screen flex flex-col justify-center items-center">
                 <h1 className="text-5xl font-bold mb-4 text-red-500">404 - Perdido em Marte</h1>
                 <p className="text-xl mb-5 max-w-2xl">Ops! Parece que você está tão perdido quanto Matt Damon em Marte. Esta página não foi encontrada na nossa galáxia de capturas de tela marcianas.</p>
                 
