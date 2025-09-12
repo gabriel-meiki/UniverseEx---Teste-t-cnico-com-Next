@@ -26,7 +26,7 @@ UniverEx é um projeto que permite explorar as melhores capturas de Marte direta
    ```
 2. Navegue até o diretório do projeto:
    ```bash
-   cd universe-ex
+   cd universeEx
    ```
 3. Instale as dependências:
    ```bash
